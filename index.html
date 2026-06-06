@@ -1,0 +1,1568 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Engineer Roadmap From Scratch</title>
+  <style>
+    :root {
+      --ink: #18212f;
+      --muted: #5d6b7c;
+      --line: #d8e0ea;
+      --paper: #fbfcfe;
+      --panel: #ffffff;
+      --nav: #203044;
+      --blue: #2563eb;
+      --green: #0f8f6f;
+      --rose: #be3455;
+      --gold: #9a6b05;
+      --shadow: 0 12px 32px rgba(24, 33, 47, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+
+    a { color: var(--blue); }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      background: var(--nav);
+      color: #f8fbff;
+      padding: 22px 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #f6c85f;
+      color: #203044;
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      line-height: 1.2;
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: #c9d6e6;
+      font-size: 13px;
+    }
+
+    nav {
+      display: grid;
+      gap: 6px;
+    }
+
+    nav a {
+      color: #e9f1fb;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      outline: 0;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .main {
+      min-width: 0;
+      padding: 28px clamp(18px, 4vw, 52px) 56px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .topbar h2 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 44px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .topbar p {
+      margin: 8px 0 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .progressBox {
+      min-width: 210px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .meter {
+      height: 9px;
+      background: #edf2f7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 9px;
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width .2s ease;
+    }
+
+    section {
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    section:first-of-type { border-top: 0; }
+
+    h3 {
+      font-size: 24px;
+      margin: 0 0 10px;
+      letter-spacing: 0;
+    }
+
+    .sectionLead {
+      max-width: 860px;
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    .stageGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .stage {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stageHead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .stage h4 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .tag {
+      color: #fff;
+      background: var(--green);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .concept {
+      border: 1px solid #bfd0e2;
+      background: #f7fbff;
+      color: #243247;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .concept:hover,
+    .concept:focus {
+      outline: 2px solid rgba(37, 99, 235, .25);
+      border-color: var(--blue);
+    }
+
+    .checklist {
+      display: grid;
+      gap: 8px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist label {
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: 9px;
+      align-items: start;
+      color: #2e3b4e;
+      font-size: 14px;
+    }
+
+    .path {
+      max-width: 100%;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(120px, 1fr));
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .pathStep {
+      min-height: 96px;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--blue);
+      border-radius: 8px;
+    }
+
+    .pathStep strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .resources {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .resource {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .resource strong { display: block; }
+    .resource span { display: block; color: var(--muted); font-size: 14px; margin-top: 5px; }
+
+    .practiceLayout {
+      display: grid;
+      grid-template-columns: minmax(280px, 430px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .challengeList {
+      display: grid;
+      gap: 8px;
+    }
+
+    .challengeBtn {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .challengeBtn.active {
+      border-color: var(--blue);
+      box-shadow: inset 4px 0 0 var(--blue);
+    }
+
+    .toolPanel {
+      background: #101826;
+      color: #eff6ff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .toolHead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #182235;
+      border-bottom: 1px solid #2d3b52;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 260px;
+      resize: vertical;
+      background: #0d1320;
+      color: #dceafe;
+      border: 0;
+      padding: 16px;
+      font: 14px/1.55 Consolas, "Courier New", monospace;
+      outline: 0;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 14px;
+      border-top: 1px solid #2d3b52;
+    }
+
+    button.primary,
+    button.secondary {
+      border: 0;
+      border-radius: 7px;
+      padding: 9px 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: var(--green);
+      color: #fff;
+    }
+
+    button.secondary {
+      background: #e9eef6;
+      color: #1f2a3b;
+    }
+
+    .feedback {
+      min-height: 78px;
+      padding: 12px 14px 16px;
+      color: #dceafe;
+      background: #111a2a;
+      border-top: 1px solid #2d3b52;
+      white-space: pre-wrap;
+    }
+
+    .exampleGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    pre {
+      margin: 10px 0 0;
+      padding: 14px;
+      overflow: auto;
+      background: #101826;
+      color: #e6f0ff;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .drawer {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(470px, 100vw);
+      transform: translateX(105%);
+      transition: transform .2s ease;
+      background: #fff;
+      box-shadow: -18px 0 40px rgba(24, 33, 47, .18);
+      z-index: 20;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawerHead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawerHead h3 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .drawerBody {
+      overflow: auto;
+      padding: 18px;
+    }
+
+    .drawerBody h4 { margin: 18px 0 6px; }
+
+    .drawerBody p { margin: 6px 0 10px; }
+
+    .drawerBody ul,
+    .drawerBody ol {
+      margin: 8px 0 12px;
+      padding-left: 22px;
+    }
+
+    .infoGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .infoCard {
+      border: 1px solid var(--line);
+      background: #f8fbff;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .infoCard strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .linkRow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .linkChip {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #bdd1e8;
+      border-radius: 999px;
+      padding: 7px 10px;
+      background: #f7fbff;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .projectHints {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .projectHint {
+      border-top: 1px solid var(--line);
+      padding-top: 9px;
+      font-size: 14px;
+      color: #2e3b4e;
+    }
+
+    .projectHint strong {
+      display: block;
+      color: var(--ink);
+    }
+
+    .close {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .note {
+      padding: 12px 14px;
+      border-left: 4px solid var(--gold);
+      background: #fff8e7;
+      color: #4b3711;
+      border-radius: 0 8px 8px 0;
+    }
+
+    @media (max-width: 880px) {
+      .app { grid-template-columns: 1fr; }
+      aside {
+        position: relative;
+        height: auto;
+      }
+      nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .practiceLayout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <div class="mark">AI</div>
+        <div>
+          <h1>AI Engineer Roadmap</h1>
+          <p>From zero to agents</p>
+        </div>
+      </div>
+      <nav aria-label="Roadmap sections">
+        <a href="#start">Start Here</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#concepts">Concepts</a>
+        <a href="#practice">Practice Tool</a>
+        <a href="#projects">Projects</a>
+        <a href="#videos">Videos</a>
+        <a href="#github">GitHub Steps</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section id="start">
+        <div class="topbar">
+          <div>
+            <h2>Learn Python, AI apps, RAG, and AI agents step by step.</h2>
+            <p>Use this as your daily guide. Click any concept to see a simple definition, why it matters, one example, and what to practice next.</p>
+          </div>
+          <div class="progressBox" aria-live="polite">
+            <strong id="progressText">0% complete</strong>
+            <div class="meter" aria-hidden="true"><span id="progressBar"></span></div>
+          </div>
+        </div>
+        <div class="note">Best order: Python basics, problem solving, APIs, databases, LLM apps, RAG, agents, deployment, portfolio.</div>
+      </section>
+
+      <section id="roadmap">
+        <h3>6 Month Roadmap</h3>
+        <p class="sectionLead">Study 60 to 120 minutes daily. Every week, build one small thing. Practical coding matters more than finishing videos.</p>
+        <div class="path">
+          <div class="pathStep"><strong>Month 1</strong>Python, terminal, GitHub, small programs.</div>
+          <div class="pathStep"><strong>Month 2</strong>APIs, FastAPI or Streamlit, SQL basics.</div>
+          <div class="pathStep"><strong>Month 3</strong>LLM basics, prompts, AI API apps.</div>
+          <div class="pathStep"><strong>Month 4</strong>Embeddings, vector databases, RAG.</div>
+          <div class="pathStep"><strong>Month 5</strong>Agents, tools, memory, workflows.</div>
+          <div class="pathStep"><strong>Month 6</strong>Deployment, portfolio, interview prep.</div>
+        </div>
+      </section>
+
+      <section id="concepts">
+        <h3>Concept Checklist</h3>
+        <p class="sectionLead">Complete these in order. The checkboxes save in your browser.</p>
+        <div class="stageGrid" id="stageGrid"></div>
+      </section>
+
+      <section id="practice">
+        <h3>Python Practice Tool</h3>
+        <p class="sectionLead">Choose a beginner challenge, write your code, then check your approach. This tool checks important ideas and gives hints. Run the code later in Python or VS Code.</p>
+        <div class="practiceLayout">
+          <div>
+            <div class="challengeList" id="challengeList"></div>
+          </div>
+          <div class="toolPanel">
+            <div class="toolHead">
+              <strong id="challengeTitle">Calculator</strong>
+              <span id="challengeLevel">Beginner</span>
+            </div>
+            <textarea id="codeBox" spellcheck="false"></textarea>
+            <div class="actions">
+              <button class="primary" id="checkCode">Check My Code</button>
+              <button class="secondary" id="hintCode">Show Hint</button>
+              <button class="secondary" id="solutionCode">Show Solution</button>
+              <button class="secondary" id="resetCode">Reset</button>
+            </div>
+            <div class="feedback" id="feedback">Pick a challenge and start writing.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h3>Project Ladder</h3>
+        <p class="sectionLead">Build in this order. Each project teaches one important skill for AI engineering.</p>
+        <div class="exampleGrid">
+          <div class="resource"><strong>Calculator</strong><span>Input, numbers, conditions.</span></div>
+          <div class="resource"><strong>To-do List</strong><span>Lists, loops, functions.</span></div>
+          <div class="resource"><strong>Contact Book</strong><span>Dictionaries and files.</span></div>
+          <div class="resource"><strong>Weather App</strong><span>APIs and JSON.</span></div>
+          <div class="resource"><strong>Resume Analyzer</strong><span>LLM prompt and structured output.</span></div>
+          <div class="resource"><strong>PDF Q&A Bot</strong><span>Embeddings, retrieval, RAG.</span></div>
+          <div class="resource"><strong>Research Agent</strong><span>Tools, planning, final report.</span></div>
+          <div class="resource"><strong>Personal AI Assistant</strong><span>Memory, tools, safety checks.</span></div>
+        </div>
+      </section>
+
+      <section id="videos">
+        <h3>Indian YouTube Learning Links</h3>
+        <p class="sectionLead">Use one Python playlist first, then move to AI/ML and agents. Watch, pause, type the code, and change small parts to test your understanding.</p>
+        <div class="resources">
+          <a class="resource" href="https://www.youtube.com/@CodeWithHarry/search?query=python" target="_blank" rel="noreferrer"><strong>CodeWithHarry</strong><span>Python basics and 100 days style practice in Hindi.</span></a>
+          <a class="resource" href="https://www.youtube.com/@Telusko/search?query=python" target="_blank" rel="noreferrer"><strong>Telusko</strong><span>Beginner Python concepts with clear explanations.</span></a>
+          <a class="resource" href="https://www.youtube.com/@ApnaCollegeOfficial/search?query=python" target="_blank" rel="noreferrer"><strong>Apna College</strong><span>Student-friendly Python and project lessons.</span></a>
+          <a class="resource" href="https://www.youtube.com/@campusx-official/search?query=machine%20learning" target="_blank" rel="noreferrer"><strong>CampusX</strong><span>AI/ML concepts after you finish Python basics.</span></a>
+          <a class="resource" href="https://www.youtube.com/@krishnaik06/search?query=generative%20ai" target="_blank" rel="noreferrer"><strong>Krish Naik</strong><span>Machine learning, generative AI, LangChain, and projects.</span></a>
+          <a class="resource" href="https://www.youtube.com/@codebasics/search?query=python%20machine%20learning" target="_blank" rel="noreferrer"><strong>Codebasics</strong><span>Python, data, ML, and beginner-friendly project thinking.</span></a>
+        </div>
+      </section>
+
+      <section id="github">
+        <h3>How To Push Code To GitHub</h3>
+        <p class="sectionLead">Use these steps after you complete a project. GitHub is where you save your code, show your work, and build your portfolio.</p>
+        <div class="exampleGrid">
+          <div class="resource"><strong>1. Create account</strong><span>Go to GitHub, create an account, and verify your email.</span></div>
+          <div class="resource"><strong>2. Create repository</strong><span>Click New repository, give a project name, keep it public for portfolio, then create it.</span></div>
+          <div class="resource"><strong>3. Open project folder</strong><span>Open your completed project folder in VS Code.</span></div>
+          <div class="resource"><strong>4. Start Git</strong><span>Run: git init</span></div>
+          <div class="resource"><strong>5. Add files</strong><span>Run: git add .</span></div>
+          <div class="resource"><strong>6. Save version</strong><span>Run: git commit -m "first project upload"</span></div>
+          <div class="resource"><strong>7. Connect GitHub</strong><span>Copy the repository URL from GitHub and run: git remote add origin YOUR_URL</span></div>
+          <div class="resource"><strong>8. Push code</strong><span>Run: git branch -M main, then git push -u origin main</span></div>
+        </div>
+        <div class="note">Before pushing: remove API keys, create a README.md, add screenshots, and explain what your project does.</div>
+      </section>
+
+      <section id="resources">
+        <h3>Resources And Documents</h3>
+        <p class="sectionLead">Use these in order. Avoid opening ten courses at once.</p>
+        <div class="resources">
+          <a class="resource" href="https://www.w3schools.com/python/" target="_blank" rel="noreferrer"><strong>W3Schools Python</strong><span>Quick syntax practice with many small examples.</span></a>
+          <a class="resource" href="https://cs50.harvard.edu/python/" target="_blank" rel="noreferrer"><strong>CS50 Python</strong><span>Best beginner Python course with exercises.</span></a>
+          <a class="resource" href="https://automatetheboringstuff.com/" target="_blank" rel="noreferrer"><strong>Automate the Boring Stuff</strong><span>Practical Python book with real tasks.</span></a>
+          <a class="resource" href="https://docs.python.org/3/tutorial/" target="_blank" rel="noreferrer"><strong>Official Python Tutorial</strong><span>Correct reference for Python concepts.</span></a>
+          <a class="resource" href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noreferrer"><strong>Google ML Crash Course</strong><span>Beginner-friendly AI and ML concepts.</span></a>
+          <a class="resource" href="https://platform.openai.com/docs" target="_blank" rel="noreferrer"><strong>OpenAI Docs</strong><span>Build AI apps with models, tools, and APIs.</span></a>
+          <a class="resource" href="https://openai.github.io/openai-agents-python/" target="_blank" rel="noreferrer"><strong>OpenAI Agents SDK</strong><span>Agent concepts, tools, handoffs, and guardrails.</span></a>
+          <a class="resource" href="https://www.langchain.com/" target="_blank" rel="noreferrer"><strong>LangChain</strong><span>Popular framework for LLM apps and RAG.</span></a>
+          <a class="resource" href="https://www.trychroma.com/" target="_blank" rel="noreferrer"><strong>Chroma</strong><span>Beginner-friendly vector database for RAG.</span></a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawerHead">
+      <h3 id="drawerTitle">Concept</h3>
+      <button class="close" id="closeDrawer" aria-label="Close concept">x</button>
+    </div>
+    <div class="drawerBody" id="drawerBody"></div>
+  </aside>
+
+  <script>
+    const stages = [
+      {
+        name: "Setup",
+        time: "3 days",
+        concepts: ["Computer files", "Terminal", "Python install", "VS Code", "Virtual environment", "pip"],
+        tasks: ["Create project folders", "Run a Python file", "Install one package"]
+      },
+      {
+        name: "Python Basics",
+        time: "4 weeks",
+        concepts: ["Variables", "Data types", "Input", "Print", "Operators", "Conditions", "Loops", "Functions", "Lists", "Dictionaries", "Strings"],
+        tasks: ["Build calculator", "Build quiz app", "Build to-do list"]
+      },
+      {
+        name: "Problem Solving",
+        time: "2 weeks",
+        concepts: ["Input output thinking", "Pseudocode", "Debugging", "Edge cases", "Dry run", "Errors"],
+        tasks: ["Write English steps before code", "Trace code line by line", "Fix five broken programs"]
+      },
+      {
+        name: "APIs And Backend",
+        time: "3 weeks",
+        concepts: ["API", "HTTP", "JSON", "Requests", "Status codes", "Environment variables", "FastAPI", "Streamlit"],
+        tasks: ["Build weather app", "Build simple API", "Build Streamlit page"]
+      },
+      {
+        name: "Databases",
+        time: "2 weeks",
+        concepts: ["Database", "Table", "SQL", "CRUD", "Primary key", "Join", "SQLite", "PostgreSQL"],
+        tasks: ["Save notes", "Save expenses", "Search contacts"]
+      },
+      {
+        name: "LLM Apps",
+        time: "4 weeks",
+        concepts: ["LLM", "Tokens", "Prompt", "System prompt", "Temperature", "Structured output", "Tool calling", "Rate limits"],
+        tasks: ["Build chatbot", "Build resume analyzer", "Build email writer"]
+      },
+      {
+        name: "RAG",
+        time: "4 weeks",
+        concepts: ["Embeddings", "Vector database", "Chunking", "Retrieval", "Similarity search", "Context injection", "Citations"],
+        tasks: ["Build PDF Q&A bot", "Build notes assistant", "Evaluate answers"]
+      },
+      {
+        name: "AI Agents",
+        time: "5 weeks",
+        concepts: ["Agent", "Tools", "Memory", "Planning", "Handoffs", "Guardrails", "Multi-agent workflow", "Evaluation"],
+        tasks: ["Build research agent", "Build job search agent", "Build support agent"]
+      },
+      {
+        name: "Deployment",
+        time: "3 weeks",
+        concepts: ["Deployment", "Hosting", "Logs", "Docker", "Secrets", "README", "Portfolio"],
+        tasks: ["Deploy two apps", "Write README files", "Record demos"]
+      }
+    ];
+
+    const definitions = {
+      "Computer files": ["Files are where your code, notes, and data live.", "Keep one folder for each project.", "Create a folder named python-practice and save calculator.py inside."],
+      "Terminal": ["A text window for giving commands to your computer.", "You use it to run Python, install packages, and manage projects.", "python calculator.py"],
+      "Python install": ["Python is the programming language you will use first.", "AI engineering uses Python heavily.", "Run python --version to check it."],
+      "VS Code": ["A code editor where you write and organize programs.", "It helps with errors, formatting, and project files.", "Open your project folder, then create main.py."],
+      "Virtual environment": ["A private package space for one project.", "It prevents package conflicts between projects.", "python -m venv .venv"],
+      "pip": ["Python's package installer.", "You use it to install libraries.", "pip install requests"],
+      "Variables": ["A variable stores a value with a name.", "Programs need memory for names, numbers, text, and results.", "age = 22"],
+      "Data types": ["Types describe what kind of value you have.", "Common types are int, float, str, bool, list, and dict.", "price = 19.99"],
+      "Input": ["Input means data from the user or outside world.", "Most apps ask for information before doing work.", "name = input('Name: ')"],
+      "Print": ["Print shows output on the screen.", "It helps users see results and helps you debug.", "print('Hello')"],
+      "Operators": ["Operators perform actions like add, compare, and combine.", "You need them for calculations and decisions.", "total = 10 + 5"],
+      "Conditions": ["Conditions let code make decisions.", "Programs become useful when they choose different paths.", "if age >= 18: print('Adult')"],
+      "Loops": ["Loops repeat work.", "They help process lists, files, and many user actions.", "for item in items: print(item)"],
+      "Functions": ["Functions group reusable steps.", "They make code cleaner and easier to test.", "def add(a, b): return a + b"],
+      "Lists": ["A list stores many values in order.", "Use lists for tasks, scores, names, and results.", "scores = [80, 95, 70]"],
+      "Dictionaries": ["A dictionary stores key-value pairs.", "Use it for structured data like users or products.", "user = {'name': 'Asha', 'age': 21}"],
+      "Strings": ["Strings are text.", "AI apps work with lots of text.", "message = 'Learn Python'"],
+      "Input output thinking": ["First identify what enters and what should come out.", "This makes problems less confusing.", "Input: 10 and 5. Output: 15."],
+      "Pseudocode": ["Pseudocode is English-like steps before real code.", "It helps you think before typing.", "Ask number, check remainder, print even or odd."],
+      "Debugging": ["Debugging means finding and fixing mistakes.", "Every programmer debugs daily.", "Use print() to inspect values."],
+      "Edge cases": ["Edge cases are unusual inputs.", "Good programs handle them without crashing.", "Division by zero in calculator."],
+      "Dry run": ["Dry run means tracing code manually.", "It improves logic and interview skill.", "Write variable values after each line."],
+      "Errors": ["Errors are messages that explain what went wrong.", "Learning to read errors makes you independent.", "NameError often means spelling or missing variable."],
+      "API": ["An API lets your program talk to another service.", "AI models, weather data, and payments use APIs.", "Send request, receive JSON response."],
+      "HTTP": ["HTTP is how web clients and servers communicate.", "APIs use methods like GET and POST.", "GET /weather"],
+      "JSON": ["JSON is a data format with keys and values.", "Most APIs return JSON.", "{ 'city': 'Hyderabad', 'temp': 31 }"],
+      "Requests": ["requests is a Python library for calling APIs.", "It lets your code fetch outside data.", "requests.get(url)"],
+      "Status codes": ["Status codes tell whether a request worked.", "They help you handle API problems.", "200 means OK, 404 means not found."],
+      "Environment variables": ["Environment variables store secrets outside code.", "They protect API keys.", "OPENAI_API_KEY=..."],
+      "FastAPI": ["FastAPI helps create Python web APIs.", "Use it when your AI app needs a backend.", "Create /chat endpoint."],
+      "Streamlit": ["Streamlit creates simple Python web apps quickly.", "Great for demos and portfolio projects.", "Build an AI resume analyzer UI."],
+      "Database": ["A database stores data permanently.", "Apps need databases for users, history, and documents.", "Save tasks in SQLite."],
+      "Table": ["A table stores rows and columns.", "It organizes structured data.", "users table: id, name, email."],
+      "SQL": ["SQL is the language for relational databases.", "It lets you create, read, update, and delete data.", "SELECT * FROM users;"],
+      "CRUD": ["CRUD means Create, Read, Update, Delete.", "Most apps are built around CRUD.", "Add, show, edit, delete a note."],
+      "Primary key": ["A primary key uniquely identifies a row.", "It prevents confusion between records.", "id = 1"],
+      "Join": ["A join combines related tables.", "Useful when data is split cleanly.", "Join users and orders."],
+      "SQLite": ["SQLite is a small database stored in one file.", "Best for beginner local projects.", "notes.db"],
+      "PostgreSQL": ["PostgreSQL is a powerful production database.", "Use it for serious deployed apps.", "Store users and chat history."],
+      "LLM": ["A large language model predicts and generates text.", "It powers chatbots, assistants, and agents.", "Ask it to summarize a paragraph."],
+      "Tokens": ["Tokens are pieces of text models read and write.", "They affect cost and context size.", "A sentence may be several tokens."],
+      "Prompt": ["A prompt is the instruction you give the model.", "Better prompts produce better outputs.", "Summarize this in 5 bullet points."],
+      "System prompt": ["A system prompt sets the model's role and rules.", "It guides behavior across the conversation.", "You are a helpful Python tutor."],
+      "Temperature": ["Temperature controls randomness.", "Lower is more consistent, higher is more creative.", "Use low temperature for code."],
+      "Structured output": ["Structured output means the model returns a fixed format.", "It helps apps parse AI responses.", "Return JSON with score and feedback."],
+      "Tool calling": ["Tool calling lets AI ask your code to run a function.", "Agents use tools to act, search, calculate, and fetch data.", "AI calls get_weather(city)."],
+      "Rate limits": ["Rate limits control how many API requests you can make.", "You need retries and careful usage.", "Slow down after too many requests."],
+      "Embeddings": ["Embeddings turn text into numbers that represent meaning.", "They power semantic search.", "Similar sentences have nearby vectors."],
+      "Vector database": ["A vector database stores embeddings for search.", "RAG apps use it to find relevant chunks.", "Chroma stores document vectors."],
+      "Chunking": ["Chunking splits long documents into smaller parts.", "Models cannot read huge files at once.", "Split PDF into 500-word chunks."],
+      "Retrieval": ["Retrieval finds relevant information before answering.", "It gives the model better context.", "Find top 5 chunks about salary policy."],
+      "Similarity search": ["Similarity search finds text with related meaning.", "It is better than exact keyword search for many AI apps.", "Search 'leave' and find 'vacation policy'."],
+      "Context injection": ["Context injection adds retrieved text into the prompt.", "It helps the AI answer from your data.", "Use these notes to answer the question."],
+      "Citations": ["Citations show where an answer came from.", "They build trust and reduce guessing.", "Answer with source page numbers."],
+      "Agent": ["An agent is an AI system that can choose steps and use tools.", "It can complete multi-step tasks.", "Research topic, search docs, write report."],
+      "Tools": ["Tools are functions the agent can use.", "They let agents do real work beyond text.", "Calculator, search, database lookup."],
+      "Memory": ["Memory stores useful past information.", "It helps agents personalize and continue tasks.", "Remember user's learning goal."],
+      "Planning": ["Planning breaks a goal into steps.", "Agents need planning for complex tasks.", "First search, then compare, then summarize."],
+      "Handoffs": ["Handoffs pass work from one agent to another.", "Useful for specialized agents.", "Research agent hands report to writing agent."],
+      "Guardrails": ["Guardrails are safety and quality rules.", "They prevent unsafe or wrong behavior.", "Do not reveal API keys."],
+      "Multi-agent workflow": ["Multiple agents cooperate on one task.", "Use only when the task benefits from specialization.", "Researcher, coder, reviewer."],
+      "Evaluation": ["Evaluation checks whether AI output is good.", "You need it to improve reliability.", "Compare answer against expected facts."],
+      "Deployment": ["Deployment puts your app online.", "Portfolio projects need live demos.", "Deploy Streamlit app."],
+      "Hosting": ["Hosting means running your app on an online server.", "It lets others use your project.", "Render, Railway, Vercel."],
+      "Logs": ["Logs record what your app is doing.", "They help debug deployed apps.", "Check error logs after crash."],
+      "Docker": ["Docker packages your app with its environment.", "It makes deployment more reliable.", "Dockerfile for FastAPI app."],
+      "Secrets": ["Secrets are private keys and passwords.", "Never commit them to GitHub.", "Use environment variables."],
+      "README": ["A README explains your project.", "Recruiters and users read it first.", "Include problem, setup, features, screenshots."],
+      "Portfolio": ["A portfolio shows your best projects.", "It proves your skill better than certificates alone.", "Publish 5 strong AI projects."]
+    };
+
+    const challenges = [
+      {
+        title: "Calculator",
+        level: "Beginner",
+        prompt: "Build a calculator that takes two numbers and an operator, then prints the result.",
+        starter: "print('Simple Calculator')\n\n# 1. Ask for first number\n# 2. Ask for operator\n# 3. Ask for second number\n# 4. Use if/elif/else\n# 5. Handle division by zero\n",
+        checks: ["input(", "float(", "if", "elif", "else", "operator"],
+        hint: "Use float(input(...)) for numbers. Use if operator == '+': for addition.",
+        solution: "print('Simple Calculator')\n\nnum1 = float(input('Enter first number: '))\noperator = input('Enter operator (+, -, *, /): ')\nnum2 = float(input('Enter second number: '))\n\nif operator == '+':\n    print('Result:', num1 + num2)\nelif operator == '-':\n    print('Result:', num1 - num2)\nelif operator == '*':\n    print('Result:', num1 * num2)\nelif operator == '/':\n    if num2 != 0:\n        print('Result:', num1 / num2)\n    else:\n        print('Cannot divide by zero')\nelse:\n    print('Invalid operator')\n"
+      },
+      {
+        title: "Even Or Odd",
+        level: "Beginner",
+        prompt: "Ask for a number and print whether it is even or odd.",
+        starter: "# Ask for a number\n# Use % remainder operator\n# Print Even or Odd\n",
+        checks: ["input(", "int(", "%", "if", "else"],
+        hint: "A number is even when number % 2 == 0.",
+        solution: "number = int(input('Enter a number: '))\n\nif number % 2 == 0:\n    print('Even')\nelse:\n    print('Odd')\n"
+      },
+      {
+        title: "To-do List",
+        level: "Beginner",
+        prompt: "Create a list, add three tasks, and print each task using a loop.",
+        starter: "# Create an empty list\n# Add tasks using append\n# Print tasks using for loop\n",
+        checks: ["[]", ".append", "for", "print("],
+        hint: "Use tasks = [] then tasks.append('Learn Python').",
+        solution: "tasks = []\n\ntasks.append('Learn Python')\ntasks.append('Build calculator')\ntasks.append('Practice loops')\n\nfor task in tasks:\n    print(task)\n"
+      },
+      {
+        title: "Contact Book",
+        level: "Intermediate",
+        prompt: "Store a person's name, phone, and email in a dictionary, then print them.",
+        starter: "# Create a dictionary\n# Store name, phone, email\n# Print each value\n",
+        checks: ["{", "}", "name", "phone", "email", "print("],
+        hint: "Use contact = {'name': 'Asha', 'phone': '123', 'email': 'a@example.com'}.",
+        solution: "contact = {\n    'name': 'Asha',\n    'phone': '1234567890',\n    'email': 'asha@example.com'\n}\n\nprint('Name:', contact['name'])\nprint('Phone:', contact['phone'])\nprint('Email:', contact['email'])\n"
+      },
+      {
+        title: "Function Practice",
+        level: "Intermediate",
+        prompt: "Write a function named add_numbers that accepts two numbers and returns the sum.",
+        starter: "# Define a function\n# Return the sum\n# Call the function and print result\n",
+        checks: ["def", "return", "add_numbers", "print("],
+        hint: "Functions use def name(parameters): and return sends back a value.",
+        solution: "def add_numbers(a, b):\n    return a + b\n\nresult = add_numbers(10, 5)\nprint(result)\n"
+      }
+    ];
+
+    const stageGrid = document.getElementById("stageGrid");
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+    const drawer = document.getElementById("drawer");
+    const drawerTitle = document.getElementById("drawerTitle");
+    const drawerBody = document.getElementById("drawerBody");
+    const closeDrawer = document.getElementById("closeDrawer");
+    const challengeList = document.getElementById("challengeList");
+    const challengeTitle = document.getElementById("challengeTitle");
+    const challengeLevel = document.getElementById("challengeLevel");
+    const codeBox = document.getElementById("codeBox");
+    const feedback = document.getElementById("feedback");
+    let currentChallenge = 0;
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+
+    function renderList(items, tag = "ul") {
+      const safeItems = Array.isArray(items) && items.length ? items : ["Practice this concept with one tiny example."];
+      return `<${tag}>${safeItems.map(item => `<li>${item}</li>`).join("")}</${tag}>`;
+    }
+
+    function normalizeConcept(name, value) {
+      const base = buildConcept(name);
+      if (value && !Array.isArray(value)) {
+        return {
+          ...base,
+          ...value,
+          understand: { ...base.understand, ...(value.understand || {}) },
+          explain: Array.isArray(value.explain) && value.explain.length ? value.explain : base.explain,
+          steps: Array.isArray(value.steps) && value.steps.length ? value.steps : base.steps,
+          mistakes: Array.isArray(value.mistakes) && value.mistakes.length ? value.mistakes : base.mistakes,
+          projects: Array.isArray(value.projects) && value.projects.length ? value.projects : base.projects,
+          links: Array.isArray(value.links) && value.links.length ? value.links : base.links
+        };
+      }
+      const legacy = Array.isArray(value) ? value : [];
+      return buildConcept(name, {
+        definition: legacy[0],
+        why: legacy[1],
+        code: legacy[2]
+      });
+    }
+
+    function docLinks(topic = "python") {
+      const query = encodeURIComponent(topic);
+      return [
+        { label: "W3Schools Python", url: "https://www.w3schools.com/python/" },
+        { label: "Python Docs", url: "https://docs.python.org/3/tutorial/" },
+        { label: "CodeWithHarry", url: `https://www.youtube.com/@CodeWithHarry/search?query=${encodeURIComponent(topic + " python")}` },
+        { label: "Telusko", url: `https://www.youtube.com/@Telusko/search?query=${encodeURIComponent(topic + " python")}` }
+      ];
+    }
+
+    function aiLinks(topic) {
+      return [
+        { label: "OpenAI Docs", url: "https://platform.openai.com/docs" },
+        { label: "Agents SDK", url: "https://openai.github.io/openai-agents-python/" },
+        { label: "Krish Naik", url: `https://www.youtube.com/@krishnaik06/search?query=${encodeURIComponent(topic)}` },
+        { label: "CampusX", url: `https://www.youtube.com/@campusx-official/search?query=${encodeURIComponent(topic)}` }
+      ];
+    }
+
+    const conceptBasics = {
+      "Computer files": ["Computer files store your code, images, notes, and data.", "Every project needs organized files so you can find and run your work.", "folder -> file -> extension, example: calculator.py", "project_name = 'calculator.py'\nprint('My file is', project_name)"],
+      "Terminal": ["The terminal is a text place where you run commands.", "You use it to run Python files, install packages, and push code to GitHub.", "command + Enter", "print('Run this file from terminal')"],
+      "Python install": ["Installing Python means adding the Python language to your computer.", "You need Python before you can run .py programs.", "python --version", "print('Python is ready')"],
+      "VS Code": ["VS Code is an editor for writing and managing code.", "It helps you see files, write code, and fix errors faster.", "open folder -> create file -> run code", "print('Coding in VS Code')"],
+      "Virtual environment": ["A virtual environment is a private package area for one project.", "It keeps one project from breaking another project's packages.", "python -m venv .venv", "project_env = '.venv'\nprint(project_env)"],
+      "pip": ["pip installs Python libraries.", "You need pip for requests, streamlit, fastapi, and AI packages.", "pip install package_name", "package = 'requests'\nprint('Install', package)"],
+      "Operators": ["Operators are symbols that perform actions.", "They help with math, comparison, and logic.", "+, -, *, /, %, ==, >, <", "a = 10\nb = 5\nprint(a + b)\nprint(a > b)"],
+      "Comments": ["Comments are notes in code that Python ignores.", "They help you remember why a line exists.", "# this is a comment", "# Ask user name\nname = input('Name: ')\nprint(name)"],
+      "Print": ["print() shows output on the screen.", "It helps users see results and helps you debug.", "print(value)", "name = 'Asha'\nprint('Hello', name)"],
+      "For loop": ["A for loop repeats over a sequence.", "Use it to process lists, strings, and ranges.", "for item in items:", "names = ['Asha', 'Ravi']\nfor name in names:\n    print(name)"],
+      "Break": ["break stops a loop immediately.", "Use it when the answer is found or the game is over.", "break", "while True:\n    word = input('Type stop: ')\n    if word == 'stop':\n        break"],
+      "Continue": ["continue skips the current loop turn.", "Use it when one item should be ignored.", "continue", "for number in range(5):\n    if number == 2:\n        continue\n    print(number)"],
+      "Range": ["range() creates a sequence of numbers.", "It is useful when you want a loop to repeat a fixed number of times.", "range(start, stop)", "for i in range(1, 6):\n    print(i)"],
+      "List methods": ["List methods are actions lists can do.", "They let you add, remove, sort, and count items.", "append(), remove(), sort(), pop()", "tasks = []\ntasks.append('Python')\nprint(tasks)"],
+      "Tuples": ["A tuple stores ordered values that usually should not change.", "Use it for fixed data like coordinates or RGB color.", "point = (10, 20)", "point = (10, 20)\nprint(point[0])"],
+      "Sets": ["A set stores unique values.", "Use it to remove duplicates or check membership quickly.", "unique = set(items)", "names = {'Asha', 'Ravi', 'Asha'}\nprint(names)"],
+      "Dictionary methods": ["Dictionary methods help work with key-value data.", "They let you safely get, update, and list data.", "get(), keys(), values(), items()", "user = {'name': 'Asha'}\nprint(user.get('name'))"],
+      "String methods": ["String methods change or inspect text.", "AI and chatbot apps work with lots of text.", "lower(), upper(), strip(), split()", "text = ' Python '\nprint(text.strip().lower())"],
+      "Indexing": ["Indexing gets one item by position.", "It helps read characters, list items, and table rows.", "items[0]", "names = ['Asha', 'Ravi']\nprint(names[0])"],
+      "Slicing": ["Slicing gets a part of a sequence.", "Use it to take part of a string or list.", "items[start:stop]", "text = 'Python'\nprint(text[0:3])"],
+      "Parameters": ["Parameters are input names inside a function.", "They make functions reusable for different values.", "def greet(name):", "def greet(name):\n    print('Hello', name)\ngreet('Asha')"],
+      "Return values": ["return sends a result back from a function.", "It lets you use the answer later instead of only printing it.", "return result", "def add(a, b):\n    return a + b\nprint(add(10, 5))"],
+      "Scope": ["Scope means where a variable can be used.", "It helps avoid confusing variable errors.", "local variable vs global variable", "def show():\n    message = 'inside'\n    print(message)\nshow()"],
+      "Modules": ["A module is a Python file or library you can reuse.", "Modules help you avoid writing everything yourself.", "import module_name", "import random\nprint(random.randint(1, 10))"],
+      "Import": ["import brings another module into your program.", "You need it for random, math, requests, json, and AI libraries.", "import random", "import math\nprint(math.sqrt(16))"],
+      "Built-in functions": ["Built-in functions are ready-made Python tools.", "They save time for common work.", "len(), type(), input(), print(), range()", "name = 'Python'\nprint(len(name))"],
+      "JSON files": ["JSON files store structured data in text form.", "They are useful for contacts, settings, and API data.", "data.json", "import json\nuser = {'name': 'Asha'}\nprint(json.dumps(user))"],
+      "Exceptions": ["Exceptions are errors that happen while code runs.", "Learning them helps you stop programs from crashing.", "try / except", "try:\n    number = int('abc')\nexcept ValueError:\n    print('Invalid number')"],
+      "Try except": ["try except handles errors safely.", "It lets your program show a helpful message instead of stopping.", "try: code except Error: fix", "try:\n    age = int(input('Age: '))\nexcept ValueError:\n    print('Enter numbers only')"],
+      "HTTP": ["HTTP is the rule used by browsers and APIs to communicate.", "APIs use HTTP methods like GET and POST.", "GET, POST, PUT, DELETE", "method = 'GET'\nprint('API method:', method)"],
+      "Requests": ["requests is a Python library for calling APIs.", "It lets your app get data from the internet.", "requests.get(url)", "import requests\nresponse = requests.get('https://api.github.com')\nprint(response.status_code)"],
+      "Status codes": ["Status codes tell whether an API request worked.", "They help you handle API success and failure.", "200 OK, 404 Not Found, 500 Server Error", "status = 200\nif status == 200:\n    print('Success')"],
+      "Environment variables": ["Environment variables store private settings outside code.", "They protect API keys from being uploaded to GitHub.", "OPENAI_API_KEY=secret", "import os\nprint(os.getenv('OPENAI_API_KEY'))"],
+      "FastAPI": ["FastAPI is a Python framework for building APIs.", "Use it when your AI app needs a backend.", "@app.get('/path')", "from fastapi import FastAPI\napp = FastAPI()\n\n@app.get('/')\ndef home():\n    return {'message': 'Hello'}"],
+      "Streamlit": ["Streamlit builds simple web apps using Python.", "It is great for AI project demos.", "streamlit run app.py", "import streamlit as st\nst.title('AI App')"],
+      "Tokens": ["Tokens are pieces of text read or written by an AI model.", "They affect cost, speed, and how much text fits in context.", "text -> tokens -> model", "sentence = 'Learn AI agents'\nprint(sentence.split())"],
+      "System prompt": ["A system prompt sets the AI model's role and rules.", "It helps keep answers consistent.", "You are a helpful Python tutor.", "system_prompt = 'You are a beginner Python teacher'\nprint(system_prompt)"],
+      "Temperature": ["Temperature controls how random an AI answer is.", "Lower values are better for code and factual answers.", "low = focused, high = creative", "temperature = 0.2\nprint('Use for code:', temperature)"],
+      "Structured output": ["Structured output means AI returns a fixed format like JSON.", "It makes AI responses easier for your app to read.", "{ score: 85, feedback: 'Good' }", "result = {'score': 85, 'feedback': 'Good'}\nprint(result['score'])"],
+      "Tool calling": ["Tool calling lets AI ask your program to run a function.", "Agents use tools for search, math, files, and APIs.", "AI -> function -> result", "def add(a, b):\n    return a + b\nprint(add(10, 5))"],
+      "Rate limits": ["Rate limits are usage limits for APIs.", "You must handle them so your app does not fail suddenly.", "too many requests -> wait -> retry", "requests_used = 10\nlimit = 20\nprint(requests_used < limit)"],
+      "Chunking": ["Chunking splits large text into smaller parts.", "RAG needs chunks because models cannot read huge documents at once.", "document -> small chunks", "text = 'Python is useful for AI'\nchunks = text.split()\nprint(chunks)"],
+      "Retrieval": ["Retrieval finds useful information before the AI answers.", "It helps AI answer from your documents instead of guessing.", "question -> search -> relevant text", "question = 'What is Python?'\nprint('Find matching notes for:', question)"],
+      "Similarity search": ["Similarity search finds text with similar meaning.", "It is the heart of many RAG systems.", "query meaning compared with document meaning", "query = 'holiday rules'\ndocument = 'leave policy'\nprint('These may be similar')"],
+      "Context injection": ["Context injection puts retrieved text into the AI prompt.", "It gives the AI the information it should use.", "prompt = question + retrieved context", "context = 'Python is a language'\nquestion = 'What is Python?'\nprint(context, question)"],
+      "Citations": ["Citations show where an AI answer came from.", "They make RAG answers more trustworthy.", "answer + source", "answer = 'Python is a language'\nsource = 'notes.pdf page 1'\nprint(answer, source)"],
+      "Planning": ["Planning breaks a large goal into smaller steps.", "Agents need planning to complete multi-step work.", "goal -> steps -> actions", "goal = 'Build chatbot'\nsteps = ['design', 'code', 'test']\nprint(steps)"],
+      "Handoffs": ["Handoffs pass work from one agent or step to another.", "They help split complex tasks.", "research agent -> writer agent", "current_step = 'research'\nnext_step = 'write summary'\nprint(next_step)"],
+      "Multi-agent workflow": ["A multi-agent workflow uses multiple specialized agents.", "Use it when one task has different expert roles.", "researcher + coder + reviewer", "agents = ['researcher', 'coder', 'reviewer']\nprint(agents)"],
+      "Evaluation": ["Evaluation checks whether output is correct and useful.", "AI projects need evaluation because AI can make mistakes.", "expected answer vs actual answer", "expected = '15'\nactual = '15'\nprint(expected == actual)"]
+    };
+
+    function buildConcept(name, custom = {}) {
+      const safe = name.toLowerCase();
+      const basic = conceptBasics[name] || [];
+      const variableName = safe.replaceAll(" ", "_").replaceAll("-", "_");
+      const code = custom.code || basic[3] || `${variableName} = "practice"\nprint(${variableName})`;
+      return {
+        definition: custom.definition || basic[0] || `${name} is a programming concept used to solve one clear part of a problem.`,
+        why: custom.why || basic[1] || `You need ${name} because real projects are built by connecting small concepts correctly.`,
+        syntax: custom.syntax || basic[2] || `Think: input -> use ${name} -> output`,
+        tiny: custom.tiny || `Use ${name} in a 5-line program first.`,
+        analogy: custom.analogy || `Like learning one tool in a toolbox before building a full table.`,
+        coding: custom.coding || `Use it inside calculator, notes app, chatbot, or API projects.`,
+        code,
+        explain: custom.explain || [
+          "Read the first line and identify what value is created.",
+          "Read the next line and ask what operation happens.",
+          "Check the final line to see what output the user receives."
+        ],
+        understand: custom.understand || {
+          input: "A value from user, file, API, or your code.",
+          output: "A printed result, saved value, returned value, or API response.",
+          concepts: name,
+          risk: "Wrong spelling, wrong type, missing colon, or indentation mistake."
+        },
+        steps: custom.steps || [
+          "Write the expected input and output.",
+          "Write the logic in plain English.",
+          "Convert one English step into one Python line.",
+          "Run with a small example.",
+          "Change the input and test again."
+        ],
+        mistakes: custom.mistakes || [
+          "Trying to memorize code without understanding the flow.",
+          "Writing too many lines before testing.",
+          "Ignoring the error line number."
+        ],
+        practice: custom.practice || `Write one tiny program using ${name}, then explain every line in your own words.`,
+        projects: custom.projects || [
+          "Add this concept to a calculator.",
+          "Use it in a to-do list.",
+          "Use it in a small chatbot response."
+        ],
+        links: custom.links || docLinks(safe.split(" ")[0])
+      };
+    }
+
+    function upgradeLearningContent() {
+      stages.splice(0, stages.length,
+        {
+          name: "Setup",
+          time: "3 days",
+          concepts: ["Computer files", "Terminal", "Python install", "VS Code", "Virtual environment", "pip"],
+          tasks: ["Create project folders", "Run a Python file", "Install one package"],
+          projectHints: [
+            { name: "First Python file", beginner: "Print your name and goal.", harder: "Ask name using input().", teaches: "Files, terminal, running code.", next: "Save it on GitHub." }
+          ]
+        },
+        {
+          name: "Python Fundamentals",
+          time: "4 weeks",
+          concepts: ["Variables", "Data types", "Numbers", "Strings", "Booleans", "Input", "Print", "Operators", "Comments", "Type conversion"],
+          tasks: ["Build calculator", "Build age calculator", "Build unit converter"],
+          projectHints: [
+            { name: "Calculator", beginner: "Add two numbers.", harder: "Support +, -, *, / and division by zero.", teaches: "Input, type conversion, operators.", next: "Put logic inside functions." },
+            { name: "Unit converter", beginner: "Convert km to miles.", harder: "Let user choose conversion type.", teaches: "Variables and formulas.", next: "Add a menu loop." }
+          ]
+        },
+        {
+          name: "Control Flow",
+          time: "3 weeks",
+          concepts: ["Conditions", "Nested conditions", "Loops", "For loop", "While loop", "Break", "Continue", "Range"],
+          tasks: ["Build grade calculator", "Build guessing game", "Build menu program"],
+          projectHints: [
+            { name: "Grade calculator", beginner: "Convert marks to grade.", harder: "Handle invalid marks.", teaches: "if, elif, else.", next: "Store many student marks in a list." },
+            { name: "Guessing game", beginner: "Guess one fixed number.", harder: "Use random and count attempts.", teaches: "while loop and conditions.", next: "Add difficulty levels." }
+          ]
+        },
+        {
+          name: "Data Structures",
+          time: "3 weeks",
+          concepts: ["Lists", "List methods", "Tuples", "Sets", "Dictionaries", "Dictionary methods", "String methods", "Indexing", "Slicing"],
+          tasks: ["Build to-do list", "Build contact book", "Build word counter"],
+          projectHints: [
+            { name: "To-do list", beginner: "Add and print tasks.", harder: "Mark tasks complete.", teaches: "Lists and loops.", next: "Save tasks to a file." },
+            { name: "Contact book", beginner: "Store one contact.", harder: "Search by name.", teaches: "Dictionaries.", next: "Store contacts in JSON." }
+          ]
+        },
+        {
+          name: "Functions And Modules",
+          time: "2 weeks",
+          concepts: ["Functions", "Parameters", "Return values", "Scope", "Modules", "Import", "Built-in functions"],
+          tasks: ["Refactor calculator", "Create helper functions", "Use math/random modules"],
+          projectHints: [
+            { name: "Function calculator", beginner: "Create add(a, b).", harder: "Create one function for each operator.", teaches: "Reusable logic.", next: "Move functions to another file." }
+          ]
+        },
+        {
+          name: "Files Errors Debugging",
+          time: "3 weeks",
+          concepts: ["File handling", "JSON files", "Exceptions", "Try except", "Debugging", "Edge cases", "Dry run"],
+          tasks: ["Build notes app", "Save contacts to JSON", "Fix broken programs"],
+          projectHints: [
+            { name: "Notes app", beginner: "Write one note to a text file.", harder: "Add view/delete notes.", teaches: "File handling.", next: "Store notes as JSON." }
+          ]
+        },
+        {
+          name: "APIs And Backend",
+          time: "3 weeks",
+          concepts: ["API", "HTTP", "JSON", "Requests", "Status codes", "Environment variables", "FastAPI", "Streamlit"],
+          tasks: ["Build weather app", "Build simple API", "Build Streamlit dashboard"],
+          projectHints: [
+            { name: "Weather app", beginner: "Call one public API.", harder: "Handle bad city names.", teaches: "API, JSON, errors.", next: "Build a Streamlit UI." }
+          ]
+        },
+        {
+          name: "Databases",
+          time: "2 weeks",
+          concepts: ["Database", "Table", "SQL", "CRUD", "Primary key", "Join", "SQLite", "PostgreSQL"],
+          tasks: ["Save expenses", "Search notes", "Build simple login table"],
+          projectHints: [
+            { name: "Expense tracker", beginner: "Save amount and category.", harder: "Show monthly total.", teaches: "CRUD and SQL.", next: "Connect to a web app." }
+          ]
+        },
+        {
+          name: "LLM Apps",
+          time: "4 weeks",
+          concepts: ["LLM", "Tokens", "Prompt", "System prompt", "Temperature", "Structured output", "Tool calling", "Rate limits"],
+          tasks: ["Build chatbot", "Build resume analyzer", "Build email writer"],
+          projectHints: [
+            { name: "Resume analyzer", beginner: "Paste resume text and get feedback.", harder: "Return score as JSON.", teaches: "Prompts and structured output.", next: "Upload PDF and extract text." }
+          ]
+        },
+        {
+          name: "RAG And Agents",
+          time: "8 weeks",
+          concepts: ["Embeddings", "Vector database", "Chunking", "Retrieval", "Similarity search", "Context injection", "Citations", "Agent", "Tools", "Memory", "Planning", "Handoffs", "Guardrails", "Multi-agent workflow", "Evaluation"],
+          tasks: ["Build PDF Q&A bot", "Build research agent", "Build support agent"],
+          projectHints: [
+            { name: "PDF Q&A bot", beginner: "Ask from one text file.", harder: "Use embeddings and citations.", teaches: "RAG.", next: "Add multiple PDFs." },
+            { name: "Research agent", beginner: "Make a step-by-step research plan.", harder: "Use tools and create final report.", teaches: "Agents and tool use.", next: "Add guardrails and evaluation." }
+          ]
+        },
+        {
+          name: "Deployment Portfolio",
+          time: "3 weeks",
+          concepts: ["Deployment", "Hosting", "Logs", "Docker", "Secrets", "README", "Portfolio"],
+          tasks: ["Deploy two apps", "Write README files", "Record demos"],
+          projectHints: [
+            { name: "Portfolio page", beginner: "List projects and links.", harder: "Add screenshots and live demos.", teaches: "Communication and proof of skill.", next: "Share it in job applications." }
+          ]
+        }
+      );
+
+      Object.assign(definitions, {
+        "Variables": buildConcept("Variables", {
+          definition: "A variable is a name that stores a value.",
+          why: "Without variables, you cannot remember user input, calculation results, or app state.",
+          syntax: "variable_name = value",
+          tiny: "age = 21",
+          analogy: "A labeled box. The label is age, the value inside is 21.",
+          coding: "Store marks, prices, names, API responses, and chatbot messages.",
+          code: "name = input('Enter your name: ')\nage = 21\nprint('Hello', name)\nprint('Age:', age)",
+          explain: ["name stores text typed by the user.", "age stores the number 21.", "print shows both values on the screen."],
+          understand: { input: "User name from input().", output: "Greeting and age printed.", concepts: "variables, input, print", risk: "Using a variable before creating it causes NameError." },
+          practice: "Create variables for your name, city, goal, and daily study hours. Print them clearly.",
+          projects: ["Profile card generator", "Study time calculator", "Resume information collector"]
+        }),
+        "Data types": buildConcept("Data types", {
+          definition: "Data types tell Python what kind of value you are using.",
+          syntax: "int, float, str, bool, list, dict",
+          code: "marks = 95\nprice = 99.5\nname = 'Asha'\nis_learning = True\nprint(type(marks))\nprint(type(name))",
+          explain: ["marks is an integer.", "price is a decimal number.", "name is text.", "is_learning is true/false."],
+          mistakes: ["Adding string '10' with number 5.", "Forgetting to convert input into int or float.", "Confusing list [] with dictionary {}."]
+        }),
+        "Numbers": buildConcept("Numbers", {
+          definition: "Numbers are values used for counting, measuring, and calculating.",
+          syntax: "int for whole numbers, float for decimals",
+          code: "price = 100\ndiscount = 15\nfinal_price = price - discount\nprint(final_price)",
+          explain: ["price stores 100.", "discount stores 15.", "final_price subtracts discount from price."]
+        }),
+        "Strings": buildConcept("Strings", {
+          definition: "A string is text inside quotes.",
+          syntax: "text = 'hello' or text = \"hello\"",
+          code: "first = 'AI'\nsecond = 'Engineer'\nrole = first + ' ' + second\nprint(role.upper())",
+          explain: ["first and second store text.", "+ joins strings.", "upper() converts text to capital letters."],
+          projects: ["Name formatter", "Resume keyword checker", "Simple chatbot replies"]
+        }),
+        "Booleans": buildConcept("Booleans", {
+          definition: "A boolean is either True or False.",
+          syntax: "is_valid = True",
+          code: "is_logged_in = False\nif is_logged_in:\n    print('Welcome')\nelse:\n    print('Please login')",
+          explain: ["is_logged_in stores False.", "if checks the boolean.", "else runs when it is False."]
+        }),
+        "Input": buildConcept("Input", {
+          definition: "input() takes text from the user.",
+          syntax: "value = input('Question: ')",
+          code: "num1 = float(input('First number: '))\nnum2 = float(input('Second number: '))\nprint(num1 + num2)",
+          explain: ["input asks the user.", "float converts text into a decimal number.", "print shows the sum."],
+          mistakes: ["Forgetting that input() returns text.", "Not converting before math."]
+        }),
+        "Type conversion": buildConcept("Type conversion", {
+          definition: "Type conversion changes one data type into another.",
+          syntax: "int('10'), float('10.5'), str(25)",
+          code: "age_text = input('Age: ')\nage = int(age_text)\nprint(age + 1)",
+          explain: ["input returns text.", "int changes text to number.", "age + 1 works after conversion."]
+        }),
+        "Conditions": buildConcept("Conditions", {
+          definition: "Conditions let Python choose what to do.",
+          syntax: "if condition:\n    code\nelif other_condition:\n    code\nelse:\n    code",
+          code: "marks = int(input('Marks: '))\nif marks >= 90:\n    print('A grade')\nelif marks >= 60:\n    print('Pass')\nelse:\n    print('Try again')",
+          explain: ["marks stores user number.", "if checks highest grade first.", "elif checks another condition.", "else handles remaining cases."],
+          projects: ["Grade calculator", "Login checker", "Discount calculator"]
+        }),
+        "Nested conditions": buildConcept("Nested conditions", {
+          definition: "A nested condition is an if statement inside another if statement.",
+          syntax: "if main_condition:\n    if second_condition:\n        code",
+          code: "age = 20\nhas_id = True\nif age >= 18:\n    if has_id:\n        print('Allowed')\n    else:\n        print('ID needed')",
+          explain: ["First condition checks age.", "Second condition checks ID.", "Both must be correct for Allowed."]
+        }),
+        "Loops": buildConcept("Loops", {
+          definition: "Loops repeat code.",
+          syntax: "for item in items:\n    code\n\nwhile condition:\n    code",
+          code: "tasks = ['Python', 'API', 'AI']\nfor task in tasks:\n    print('Study:', task)",
+          explain: ["tasks is a list.", "for takes one item at a time.", "print runs once for every task."],
+          projects: ["To-do printer", "Number table", "Quiz app"]
+        }),
+        "While loop": buildConcept("While loop", {
+          definition: "A while loop repeats while a condition is true.",
+          syntax: "while condition:\n    code",
+          code: "count = 1\nwhile count <= 3:\n    print(count)\n    count = count + 1",
+          explain: ["count starts at 1.", "Loop runs while count is <= 3.", "count increases each time so loop stops."]
+        }),
+        "Lists": buildConcept("Lists", {
+          definition: "A list stores many values in order.",
+          syntax: "items = ['a', 'b', 'c']",
+          code: "tasks = []\ntasks.append('Learn Python')\ntasks.append('Build calculator')\nfor task in tasks:\n    print(task)",
+          explain: ["[] creates empty list.", "append adds values.", "for loop prints each task."],
+          projects: ["To-do list", "Shopping list", "Student marks list"]
+        }),
+        "Dictionaries": buildConcept("Dictionaries", {
+          definition: "A dictionary stores key-value data.",
+          syntax: "person = {'name': 'Asha', 'age': 21}",
+          code: "contact = {'name': 'Asha', 'phone': '12345'}\nprint(contact['name'])\nprint(contact['phone'])",
+          explain: ["contact stores related information.", "name key gives Asha.", "phone key gives the phone number."],
+          projects: ["Contact book", "Resume profile", "Product catalog"]
+        }),
+        "Functions": buildConcept("Functions", {
+          definition: "A function is a reusable block of code.",
+          syntax: "def function_name(parameters):\n    return value",
+          code: "def add(a, b):\n    return a + b\n\nresult = add(10, 5)\nprint(result)",
+          explain: ["def creates the function.", "a and b are inputs.", "return sends back the answer.", "add(10, 5) calls the function."],
+          projects: ["Function calculator", "Reusable grade checker", "Text cleaner"]
+        }),
+        "File handling": buildConcept("File handling", {
+          definition: "File handling lets Python read and write files.",
+          syntax: "with open('file.txt', 'w') as file:\n    file.write('text')",
+          code: "with open('notes.txt', 'w') as file:\n    file.write('Learn Python daily')\n\nwith open('notes.txt', 'r') as file:\n    print(file.read())",
+          explain: ["First open writes text.", "Second open reads text.", "with closes file safely."],
+          projects: ["Notes app", "Daily journal", "Saved to-do list"]
+        }),
+        "JSON": buildConcept("JSON", {
+          definition: "JSON is a common format for structured data.",
+          syntax: "{ \"name\": \"Asha\", \"age\": 21 }",
+          code: "import json\nuser = {'name': 'Asha', 'goal': 'AI Engineer'}\ntext = json.dumps(user)\nprint(text)",
+          explain: ["import json loads JSON tools.", "user is a dictionary.", "dumps converts dictionary to JSON text."]
+        }),
+        "API": buildConcept("API", {
+          definition: "An API lets your program communicate with another service.",
+          syntax: "request -> server -> response",
+          code: "import requests\nresponse = requests.get('https://api.github.com')\nprint(response.status_code)\nprint(response.json())",
+          explain: ["requests.get calls the API.", "status_code tells if it worked.", "json() converts response to Python data."],
+          links: [
+            { label: "Requests Docs", url: "https://requests.readthedocs.io/" },
+            { label: "FastAPI Docs", url: "https://fastapi.tiangolo.com/" },
+            { label: "Codebasics API Search", url: "https://www.youtube.com/@codebasics/search?query=api%20python" }
+          ]
+        }),
+        "LLM": buildConcept("LLM", {
+          definition: "An LLM is an AI model that understands and generates text.",
+          syntax: "prompt + context -> model -> answer",
+          code: "prompt = 'Explain Python variables in simple English'\nprint('Send this prompt to an AI model:', prompt)",
+          explain: ["prompt stores the instruction.", "Your app sends it to the model.", "The model returns an answer."],
+          links: aiLinks("large language model beginner")
+        }),
+        "Prompt": buildConcept("Prompt", {
+          definition: "A prompt is the instruction you give to an AI model.",
+          syntax: "role + task + context + output format",
+          code: "prompt = '''\nYou are a Python tutor.\nExplain loops with one example.\nReturn 3 bullet points.\n'''",
+          explain: ["Role tells the model how to behave.", "Task tells what to do.", "Output format controls the answer."],
+          links: aiLinks("prompt engineering beginner")
+        }),
+        "Embeddings": buildConcept("Embeddings", {
+          definition: "Embeddings turn text into numbers that capture meaning.",
+          syntax: "text -> embedding vector -> similarity search",
+          code: "sentence1 = 'AI engineer roadmap'\nsentence2 = 'Path to learn artificial intelligence'\nprint('These can be similar even with different words')",
+          explain: ["Both sentences have related meaning.", "Embeddings help computers compare meaning.", "RAG uses this to find useful text."],
+          links: aiLinks("embeddings vector database RAG beginner")
+        }),
+        "Vector database": buildConcept("Vector database", {
+          definition: "A vector database stores embeddings and finds similar text.",
+          syntax: "store chunks -> search query vector -> return nearest chunks",
+          code: "documents = ['Python basics', 'AI agents use tools']\nquery = 'how agents work'\nprint('Vector DB finds the most related document')",
+          explain: ["Documents are stored as vectors.", "Query becomes a vector.", "Nearest text is retrieved for the AI answer."],
+          links: aiLinks("vector database chroma rag")
+        }),
+        "Agent": buildConcept("Agent", {
+          definition: "An agent is an AI system that can decide steps and use tools.",
+          syntax: "goal -> plan -> tool use -> observe -> final answer",
+          code: "goal = 'Research Python resources'\nsteps = ['search resources', 'compare quality', 'write summary']\nfor step in steps:\n    print(step)",
+          explain: ["goal is the task.", "steps break the task down.", "An agent would use tools for each step."],
+          links: aiLinks("AI agents beginner OpenAI Agents SDK")
+        }),
+        "Tools": buildConcept("Tools", {
+          definition: "Tools are functions an AI agent can call.",
+          syntax: "agent decides -> call function -> use result",
+          code: "def calculator(a, b):\n    return a + b\n\nprint(calculator(10, 5))",
+          explain: ["calculator is a tool-like function.", "Inputs are 10 and 5.", "Return value is used by the program."],
+          links: aiLinks("tool calling agents")
+        }),
+        "Memory": buildConcept("Memory", {
+          definition: "Memory lets an AI system remember useful past information.",
+          syntax: "save important facts -> retrieve later",
+          code: "memory = {'goal': 'Become AI Engineer'}\nprint('User goal:', memory['goal'])",
+          explain: ["memory is a dictionary.", "goal is stored once.", "The app can use it later."]
+        }),
+        "Guardrails": buildConcept("Guardrails", {
+          definition: "Guardrails are rules that keep AI behavior safe and useful.",
+          syntax: "input check -> model response -> output check",
+          code: "answer = 'Here is a safe study plan'\nif 'API_KEY' in answer:\n    print('Block response')\nelse:\n    print(answer)",
+          explain: ["The condition checks for unsafe content.", "Bad output is blocked.", "Safe output is shown."],
+          links: aiLinks("AI guardrails agents")
+        })
+      });
+
+      challenges.splice(0, challenges.length,
+        {
+          title: "Calculator",
+          level: "Beginner",
+          prompt: "Build a calculator that takes two numbers and an operator, then prints the result.",
+          io: "Input: 10, +, 5 | Output: 15",
+          thinking: ["Ask for two numbers.", "Convert input to float.", "Check operator.", "Print result.", "Handle division by zero."],
+          starter: "print('Simple Calculator')\n\n# Ask for first number\n# Ask for operator\n# Ask for second number\n# Use if/elif/else\n",
+          checks: ["input(", "float(", "if", "elif", "else", "operator"],
+          hint: "Use float(input(...)) for numbers. Use if operator == '+': for addition.",
+          solution: "print('Simple Calculator')\n\nnum1 = float(input('Enter first number: '))\noperator = input('Enter operator (+, -, *, /): ')\nnum2 = float(input('Enter second number: '))\n\nif operator == '+':\n    print('Result:', num1 + num2)\nelif operator == '-':\n    print('Result:', num1 - num2)\nelif operator == '*':\n    print('Result:', num1 * num2)\nelif operator == '/':\n    if num2 != 0:\n        print('Result:', num1 / num2)\n    else:\n        print('Cannot divide by zero')\nelse:\n    print('Invalid operator')\n",
+          explanation: ["num1 and num2 store numbers.", "operator stores the symbol.", "if/elif selects the operation.", "division by zero is checked before dividing."]
+        },
+        {
+          title: "Grade Calculator",
+          level: "Beginner",
+          prompt: "Ask for marks and print A, B, C, or Fail.",
+          io: "Input: 82 | Output: B grade",
+          thinking: ["Get marks.", "Convert to int.", "Check highest range first.", "Print grade."],
+          starter: "# Ask marks\n# Use if/elif/else\n# Print grade\n",
+          checks: ["input(", "int(", "if", "elif", "else"],
+          hint: "Check marks >= 90 first, then >= 75, then >= 60.",
+          solution: "marks = int(input('Enter marks: '))\n\nif marks >= 90:\n    print('A grade')\nelif marks >= 75:\n    print('B grade')\nelif marks >= 60:\n    print('C grade')\nelse:\n    print('Fail')\n",
+          explanation: ["Input is converted to int.", "The highest grade is checked first.", "else handles marks below 60."]
+        },
+        {
+          title: "Number Guessing Game",
+          level: "Beginner",
+          prompt: "Keep asking until the user guesses the secret number.",
+          io: "Input: 3, 7 | Output: Correct",
+          thinking: ["Set secret number.", "Use while loop.", "Ask guess.", "Compare guess.", "Stop when correct."],
+          starter: "secret = 7\n\n# Use while True\n# Ask guess\n# Break when correct\n",
+          checks: ["while", "input(", "int(", "if", "break"],
+          hint: "Use while True and break after correct guess.",
+          solution: "secret = 7\n\nwhile True:\n    guess = int(input('Guess number: '))\n    if guess == secret:\n        print('Correct')\n        break\n    else:\n        print('Try again')\n",
+          explanation: ["while True repeats forever.", "guess stores the user's number.", "break stops the loop when correct."]
+        },
+        {
+          title: "Password Generator",
+          level: "Beginner",
+          prompt: "Create a random password from letters and numbers.",
+          io: "Input: length 8 | Output: a random 8-character password",
+          thinking: ["Import random.", "Create characters.", "Repeat length times.", "Choose random character.", "Join result."],
+          starter: "import random\n\ncharacters = 'abc123'\n# Ask length\n# Build password in a loop\n",
+          checks: ["import random", "input(", "int(", "for", "random.choice"],
+          hint: "Use password = password + random.choice(characters) inside a loop.",
+          solution: "import random\n\ncharacters = 'abcdefghijklmnopqrstuvwxyz0123456789'\nlength = int(input('Password length: '))\npassword = ''\n\nfor i in range(length):\n    password = password + random.choice(characters)\n\nprint(password)\n",
+          explanation: ["characters contains allowed symbols.", "range(length) repeats.", "random.choice picks one character.", "password grows one character at a time."]
+        },
+        {
+          title: "List Search",
+          level: "Beginner",
+          prompt: "Search a name inside a list and print Found or Not found.",
+          io: "Input: Ravi | Output: Found",
+          thinking: ["Create list.", "Ask search name.", "Use in operator.", "Print result."],
+          starter: "names = ['Asha', 'Ravi', 'Kiran']\n# Ask name\n# Check if name is in list\n",
+          checks: ["input(", "if", "in", "else"],
+          hint: "Use if search in names:",
+          solution: "names = ['Asha', 'Ravi', 'Kiran']\nsearch = input('Enter name: ')\n\nif search in names:\n    print('Found')\nelse:\n    print('Not found')\n",
+          explanation: ["names stores many values.", "search stores user text.", "in checks membership."]
+        },
+        {
+          title: "Dictionary Contact Book",
+          level: "Intermediate",
+          prompt: "Store contacts in a dictionary and search by name.",
+          io: "Input: Asha | Output: 12345",
+          thinking: ["Create dictionary.", "Ask name.", "Check key exists.", "Print phone."],
+          starter: "contacts = {'Asha': '12345'}\n# Ask name\n# Print phone if found\n",
+          checks: ["{", "}", "input(", "if", "in", "contacts"],
+          hint: "Use if name in contacts: print(contacts[name]).",
+          solution: "contacts = {\n    'Asha': '12345',\n    'Ravi': '98765'\n}\n\nname = input('Search name: ')\nif name in contacts:\n    print('Phone:', contacts[name])\nelse:\n    print('Contact not found')\n",
+          explanation: ["contacts maps name to phone.", "name is the search key.", "contacts[name] gives the phone value."]
+        },
+        {
+          title: "File Notes App",
+          level: "Intermediate",
+          prompt: "Ask for a note and save it to notes.txt.",
+          io: "Input: Learn loops | Output: note saved in file",
+          thinking: ["Ask note.", "Open file in append mode.", "Write note.", "Add newline."],
+          starter: "# Ask note\n# Open notes.txt in append mode\n# Write note\n",
+          checks: ["input(", "open(", "'a'", ".write"],
+          hint: "Use with open('notes.txt', 'a') as file:",
+          solution: "note = input('Write note: ')\n\nwith open('notes.txt', 'a') as file:\n    file.write(note + '\\n')\n\nprint('Note saved')\n",
+          explanation: ["note stores user text.", "append mode keeps old notes.", "write saves the new note."]
+        },
+        {
+          title: "API Weather Starter",
+          level: "Intermediate",
+          prompt: "Create the structure for a weather API request.",
+          io: "Input: city name | Output: API URL and response status",
+          thinking: ["Import requests.", "Ask city.", "Build URL.", "Call API.", "Check status code."],
+          starter: "import requests\n\n# Ask city\n# Build URL\n# Call requests.get(url)\n# Print status code\n",
+          checks: ["import requests", "input(", "requests.get", "status_code"],
+          hint: "Use response = requests.get(url), then print(response.status_code).",
+          solution: "import requests\n\ncity = input('City: ')\nurl = 'https://api.github.com'\nresponse = requests.get(url)\n\nprint('City:', city)\nprint('Status:', response.status_code)\n",
+          explanation: ["requests calls an API.", "city is user input.", "status_code tells whether request worked. Replace url later with a real weather API."]
+        }
+      );
+    }
+
+    function renderStages() {
+      stageGrid.innerHTML = "";
+      stages.forEach((stage, stageIndex) => {
+        const article = document.createElement("article");
+        article.className = "stage";
+        article.innerHTML = `
+          <div class="stageHead">
+            <h4>${stage.name}</h4>
+            <span class="tag">${stage.time}</span>
+          </div>
+          <div class="concepts">
+            ${stage.concepts.map(name => `<button class="concept" data-concept="${name}">${name}</button>`).join("")}
+          </div>
+          <ul class="checklist">
+            ${stage.tasks.map((task, taskIndex) => {
+              const id = `task-${stageIndex}-${taskIndex}`;
+              const checked = localStorage.getItem(id) === "done" ? "checked" : "";
+              return `<li><label><input type="checkbox" data-task="${id}" ${checked}>${task}</label></li>`;
+            }).join("")}
+          </ul>
+          ${stage.projectHints ? `
+            <div class="projectHints">
+              ${stage.projectHints.map(item => `
+                <div class="projectHint">
+                  <strong>${item.name}</strong>
+                  Beginner: ${item.beginner}<br>
+                  Harder: ${item.harder}<br>
+                  Teaches: ${item.teaches}<br>
+                  Next upgrade: ${item.next}
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        `;
+        stageGrid.appendChild(article);
+      });
+      updateProgress();
+    }
+
+    function openConcept(name) {
+      const data = normalizeConcept(name, definitions[name]);
+      drawerTitle.textContent = name;
+      drawerBody.innerHTML = `
+        <h4>Simple definition</h4>
+        <p>${data.definition}</p>
+        <h4>Why you need it</h4>
+        <p>${data.why}</p>
+        <h4>Syntax or mental model</h4>
+        <pre>${escapeHtml(data.syntax)}</pre>
+        <h4>Examples</h4>
+        <div class="infoGrid">
+          <div class="infoCard"><strong>Tiny example</strong>${data.tiny}</div>
+          <div class="infoCard"><strong>Real-life idea</strong>${data.analogy}</div>
+          <div class="infoCard"><strong>Coding use</strong>${data.coding}</div>
+        </div>
+        <h4>Code example</h4>
+        <pre>${escapeHtml(data.code)}</pre>
+        <h4>Line-by-line explanation</h4>
+        ${renderList(data.explain)}
+        <h4>Understand Code</h4>
+        <div class="infoGrid">
+          <div class="infoCard"><strong>Input</strong>${data.understand.input}</div>
+          <div class="infoCard"><strong>Output</strong>${data.understand.output}</div>
+          <div class="infoCard"><strong>Concepts used</strong>${data.understand.concepts}</div>
+          <div class="infoCard"><strong>What can go wrong</strong>${data.understand.risk}</div>
+        </div>
+        <h4>Thinking steps</h4>
+        ${renderList(data.steps, "ol")}
+        <h4>Common beginner mistakes</h4>
+        ${renderList(data.mistakes)}
+        <h4>Mini practice</h4>
+        <p>${data.practice}</p>
+        <h4>Project ideas</h4>
+        ${renderList(data.projects)}
+        <h4>Resources</h4>
+        <div class="linkRow">${data.links.map(link => `<a class="linkChip" href="${link.url}" target="_blank" rel="noreferrer">${link.label}</a>`).join("")}</div>
+      `;
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function updateProgress() {
+      const checks = Array.from(document.querySelectorAll("[data-task]"));
+      const done = checks.filter(item => item.checked).length;
+      const percent = checks.length ? Math.round((done / checks.length) * 100) : 0;
+      progressText.textContent = `${percent}% complete`;
+      progressBar.style.width = `${percent}%`;
+    }
+
+    function renderChallenges() {
+      challengeList.innerHTML = "";
+      challenges.forEach((challenge, index) => {
+        const button = document.createElement("button");
+        button.className = `challengeBtn ${index === currentChallenge ? "active" : ""}`;
+        button.innerHTML = `<strong>${challenge.title}</strong><br><span>${challenge.prompt}</span>`;
+        button.addEventListener("click", () => selectChallenge(index));
+        challengeList.appendChild(button);
+      });
+      selectChallenge(0);
+    }
+
+    function selectChallenge(index) {
+      currentChallenge = index;
+      const challenge = challenges[index];
+      challengeTitle.textContent = challenge.title;
+      challengeLevel.textContent = challenge.level;
+      codeBox.value = challenge.starter;
+      feedback.textContent = `${challenge.prompt}\n\nExample: ${challenge.io}\n\nThinking steps:\n- ${challenge.thinking.join("\n- ")}`;
+      Array.from(document.querySelectorAll(".challengeBtn")).forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
+      });
+    }
+
+    function checkCode() {
+      const challenge = challenges[currentChallenge];
+      const code = codeBox.value;
+      const missing = challenge.checks.filter(check => !code.includes(check));
+      if (missing.length === 0) {
+        feedback.textContent = `Good structure. Now run it in Python and test normal inputs plus one edge case.\n\nUnderstand your code:\n- ${challenge.explanation.join("\n- ")}`;
+      } else {
+        feedback.textContent = `Still missing: ${missing.join(", ")}\nHint: ${challenge.hint}`;
+      }
+    }
+
+    document.addEventListener("click", event => {
+      const concept = event.target.closest("[data-concept]");
+      if (concept) openConcept(concept.dataset.concept);
+    });
+
+    document.addEventListener("change", event => {
+      const task = event.target.dataset.task;
+      if (!task) return;
+      localStorage.setItem(task, event.target.checked ? "done" : "");
+      updateProgress();
+    });
+
+    closeDrawer.addEventListener("click", () => {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    });
+
+    document.getElementById("checkCode").addEventListener("click", checkCode);
+    document.getElementById("hintCode").addEventListener("click", () => {
+      feedback.textContent = challenges[currentChallenge].hint;
+    });
+    document.getElementById("solutionCode").addEventListener("click", () => {
+      codeBox.value = challenges[currentChallenge].solution;
+      feedback.textContent = `Study the solution, then close it and write it again from memory.\n\nLine-by-line idea:\n- ${challenges[currentChallenge].explanation.join("\n- ")}`;
+    });
+    document.getElementById("resetCode").addEventListener("click", () => selectChallenge(currentChallenge));
+
+    upgradeLearningContent();
+    renderStages();
+    renderChallenges();
+  </script>
+</body>
+</html>
